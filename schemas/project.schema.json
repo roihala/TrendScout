@@ -1,0 +1,87 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://trendscount.com/schemas/project.json",
+  "title": "Project",
+  "description": "Social media monitoring project configuration",
+  "type": "object",
+  "required": ["userID", "name", "category", "keywords", "status"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "MongoDB ObjectId",
+      "pattern": "^[0-9a-fA-F]{24}$"
+    },
+    "userID": {
+      "type": "string",
+      "description": "Reference to User._id",
+      "pattern": "^[0-9a-fA-F]{24}$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Project name",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "category": {
+      "type": "string",
+      "description": "Business category",
+      "examples": ["B2B SaaS", "E-commerce", "Healthcare", "Finance"]
+    },
+    "keywords": {
+      "type": "array",
+      "description": "Keywords to track",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50
+      }
+    },
+    "competitors": {
+      "type": "array",
+      "description": "Competitor names to track",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
+    },
+    "settings": {
+      "type": "object",
+      "description": "Project-specific settings",
+      "properties": {
+        "alertThreshold": {
+          "type": "number",
+          "description": "Sentiment alert threshold",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.7
+        },
+        "reportFrequency": {
+          "type": "string",
+          "enum": ["daily", "weekly"],
+          "description": "Report delivery frequency",
+          "default": "daily"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "paused"],
+      "description": "Project status",
+      "default": "active"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Project creation timestamp"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://trendscount.com/schemas/user.json",
+  "title": "User",
+  "description": "User account and subscription information",
+  "type": "object",
+  "required": ["email", "subscriptionTier", "subscriptionStatus"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "MongoDB ObjectId",
+      "pattern": "^[0-9a-fA-F]{24}$"
+    },
+    "firebaseUID": {
+      "type": "string",
+      "description": "Firebase Authentication UID"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "User email address"
+    },
+    "subscriptionTier": {
+      "type": "string",
+      "enum": ["basic", "premium", "enterprise"],
+      "description": "Current subscription level"
+    },
+    "subscriptionStatus": {
+      "type": "string",
+      "enum": ["active", "cancelled", "trial"],
+      "description": "Subscription status"
+    },
+    "stripeCustomerID": {
+      "type": "string",
+      "description": "Stripe customer identifier"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Account creation timestamp"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    }
+  }
+}

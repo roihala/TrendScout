@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://trendscount.com/schemas/raw-data.json",
+  "title": "RawData",
+  "description": "Raw social media data from various sources",
+  "type": "object",
+  "required": ["projectID", "source", "sourceID", "content", "ingestionDate", "processed"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "MongoDB ObjectId",
+      "pattern": "^[0-9a-fA-F]{24}$"
+    },
+    "projectID": {
+      "type": "string",
+      "description": "Reference to Project._id",
+      "pattern": "^[0-9a-fA-F]{24}$"
+    },
+    "source": {
+      "type": "string",
+      "enum": ["twitter", "reddit", "news"],
+      "description": "Data source platform"
+    },
+    "sourceID": {
+      "type": "string",
+      "description": "Original ID from source platform"
+    },
+    "content": {
+      "type": "string",
+      "description": "Raw text content"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Source-specific metadata",
+      "properties": {
+        "author": {
+          "type": "string",
+          "description": "Content author/username"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Original post timestamp"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Original content URL"
+        },
+        "engagement": {
+          "type": "object",
+          "properties": {
+            "likes": {"type": "integer", "minimum": 0},
+            "shares": {"type": "integer", "minimum": 0},
+            "comments": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "ingestionDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When data was ingested"
+    },
+    "processed": {
+      "type": "boolean",
+      "description": "Processing status",
+      "default": false
+    }
+  }
+}

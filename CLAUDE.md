@@ -14,6 +14,7 @@ docs/
 ├── project_architecture.md     # System design, microservices breakdown, data flow
 ├── project_description.md      # Business goals, technical implementation details  
 ├── technical_stack.md          # Technology choices and infrastructure setup
+├── database.md                # Database schema management and single source of truth
 ├── STANDARDS-GO.md            # Go backend development patterns and best practices
 ├── STANDARDS-NODE.md          # React/Node frontend development standards
 └── AI_WORKFLOW.md             # AI-assisted development workflows and patterns
@@ -23,6 +24,7 @@ docs/
 - **Architecture & Design**: `@docs/project_architecture.md`, `@docs/project_description.md`
 - **Development Standards**: `@docs/STANDARDS-GO.md`, `@docs/STANDARDS-NODE.md`
 - **Technology Stack**: `@docs/technical_stack.md`
+- **Database & Schemas**: `@docs/database.md`
 - **AI Workflows**: `@docs/AI_WORKFLOW.md`
 
 ## Project Context & Architecture
@@ -57,16 +59,26 @@ TrendScout is a **serverless microservices platform** for social media monitorin
 ### Code Organization
 ```
 TrendScout/
+├── schemas/           # Single source of truth for data models
+│   ├── user.schema.json
+│   ├── project.schema.json
+│   ├── raw-data.schema.json
+│   └── insight.schema.json
 ├── frontend/          # React + TypeScript
 │   ├── src/components/ # UI components  
 │   ├── src/hooks/     # Custom React hooks
 │   ├── src/services/  # API clients
+│   ├── src/types/     # Auto-generated TypeScript types
 │   └── src/store/     # State management
 ├── backend/           # Go microservices
 │   ├── cmd/           # Service entry points
 │   ├── internal/      # Private business logic
+│   │   └── models/    # Auto-generated Go structs
 │   ├── pkg/           # Shared utilities
 │   └── api/           # HTTP handlers
+├── scripts/           # Code generation scripts
+│   ├── generate-types.js  # TypeScript generator
+│   └── generate-structs.go # Go struct generator
 └── docs/              # Documentation
 ```
 
@@ -301,6 +313,15 @@ scaling:
 
 ### Local Setup Commands
 ```bash
+# Initial setup
+make setup  # Install tools, dependencies, and generate types
+
+# Schema management
+make generate           # Generate both TypeScript and Go types
+make generate-types     # Generate TypeScript types only
+make generate-structs   # Generate Go structs only
+make validate-schemas   # Validate JSON schemas
+
 # Frontend development
 cd frontend && npm install && npm run dev
 

@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://trendscount.com/schemas/insight.json",
+  "title": "Insight",
+  "description": "Processed and analyzed social media insights",
+  "type": "object",
+  "required": ["projectID", "rawDataID", "content", "sentiment", "processedAt"],
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "MongoDB ObjectId",
+      "pattern": "^[0-9a-fA-F]{24}$"
+    },
+    "projectID": {
+      "type": "string",
+      "description": "Reference to Project._id",
+      "pattern": "^[0-9a-fA-F]{24}$"
+    },
+    "rawDataID": {
+      "type": "string",
+      "description": "Reference to RawData._id",
+      "pattern": "^[0-9a-fA-F]{24}$"
+    },
+    "content": {
+      "type": "string",
+      "description": "Original content text"
+    },
+    "sentiment": {
+      "type": "object",
+      "description": "Sentiment analysis results",
+      "required": ["score", "magnitude", "label"],
+      "properties": {
+        "score": {
+          "type": "number",
+          "description": "Sentiment score (-1 to 1)",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "magnitude": {
+          "type": "number",
+          "description": "Sentiment magnitude",
+          "minimum": 0
+        },
+        "label": {
+          "type": "string",
+          "enum": ["positive", "negative", "neutral"],
+          "description": "Sentiment classification"
+        }
+      }
+    },
+    "keywords": {
+      "type": "array",
+      "description": "Detected keywords",
+      "items": {
+        "type": "string"
+      }
+    },
+    "competitors": {
+      "type": "array",
+      "description": "Detected competitor mentions",
+      "items": {
+        "type": "string"
+      }
+    },
+    "topics": {
+      "type": "array",
+      "description": "Identified topics",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Engagement metrics",
+      "properties": {
+        "engagement": {
+          "type": "number",
+          "description": "Engagement score",
+          "minimum": 0
+        },
+        "reach": {
+          "type": "integer",
+          "description": "Estimated reach",
+          "minimum": 0
+        },
+        "shares": {
+          "type": "integer",
+          "description": "Share count",
+          "minimum": 0
+        }
+      }
+    },
+    "processedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Processing timestamp"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    }
+  }
+}
