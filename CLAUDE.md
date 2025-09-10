@@ -3,13 +3,7 @@
 **Cloud-Native Social Media Monitoring Platform**  
 **Architecture**: Serverless microservices on Google Cloud Platform  
 **Stack**: Go backend + React frontend + MongoDB Atlas  
-**Domain**: Real-time social media analytics and sentiment monitoring  
-
-## SuperClaude Framework Integration
-
-This project extends the global SuperClaude framework with domain-specific patterns:
-
-**Global Framework**: `~/.claude/{COMMANDS.md, FLAGS.md, PRINCIPLES.md, RULES.md, MCP.md, PERSONAS.md, ORCHESTRATOR.md, MODES.md}`
+**Domain**: Real-time social media analytics and sentiment monitoring
 
 ## Project Documentation Context
 
@@ -83,7 +77,7 @@ TrendScout/
 - **Testing**: Integration-focused with API mocking
 - **Logging**: Structured JSON logging with correlation IDs
 
-## Domain-Specific Command Extensions
+## Project Commands
 
 ### Social Media Monitoring Commands
 
@@ -130,36 +124,21 @@ TrendScout/
 /scale ingestion-service --min 1 --max 10 --cpu-threshold 70
 ```
 
-## Persona Configuration
+## Development Specializations
 
-### Default Persona Preferences
-
-**Primary Domain Personas**:
-- `--persona-backend` - Go microservices, Cloud Run, GCP services
-- `--persona-frontend` - React dashboard, real-time updates, data visualization  
-- `--persona-architect` - Microservices design, event-driven patterns
-- `--persona-analyzer` - Data processing pipelines, sentiment analysis
-
-**Specialized Domain Personas**:
-- `--persona-data-engineer` - Data ingestion, processing pipelines, MongoDB
-- `--persona-devops` - GCP infrastructure, Cloud Run, CI/CD
-- `--persona-ml-engineer` - Natural Language API, sentiment analysis, metrics
-
-### Auto-Activation Triggers
-
-**Backend Development**: `--persona-backend` + `--c7` + `--seq`
+### Backend Development
 - Go microservices, Cloud Run patterns, error handling
 - Keywords: "service", "api", "microservice", "cloud run"
 
-**Frontend Development**: `--persona-frontend` + `--magic` + `--c7`  
+### Frontend Development  
 - React components, dashboard, real-time updates
 - Keywords: "component", "dashboard", "chart", "real-time"
 
-**Data Pipeline Work**: `--persona-data-engineer` + `--seq` + `--c7`
+### Data Pipeline Work
 - Ingestion, processing, sentiment analysis, MongoDB
 - Keywords: "ingestion", "processing", "sentiment", "pipeline"
 
-**Infrastructure Work**: `--persona-devops` + `--seq`
+### Infrastructure Work
 - GCP services, deployment, monitoring, scaling
 - Keywords: "deploy", "infrastructure", "cloud", "scaling"
 
@@ -377,5 +356,4 @@ alias ai-test="claude-code test --coverage 80"
 ---
 
 **Last Updated**: September 2025  
-**Framework Version**: SuperClaude v2.0  
 **Project Phase**: Active Development
