@@ -4,7 +4,7 @@ This directory contains the core documentation for TrendScout, a cloud-native so
 
 ## Documents Overview
 
-### [Technical Stack](./technical_stack.md)
+### [Technical Stack](./docs/technical_stack.md)
 Comprehensive overview of the technology choices, including:
 - Frontend: React + Vite + Tailwind CSS
 - Backend: Go microservices on Cloud Run
@@ -12,7 +12,7 @@ Comprehensive overview of the technology choices, including:
 - Infrastructure: Google Cloud Platform services
 - Development environment setup and project structure
 
-### [Project Description](./project_description.md)
+### [Project Description](./docs/project_description.md)
 Detailed technical architecture and implementation details:
 - Core system components and data flow
 - Microservices architecture breakdown

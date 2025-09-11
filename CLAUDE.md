@@ -9,8 +9,8 @@
 
 ### Documentation Structure
 ```
+README.md                      # Main project documentation and quick start guide
 docs/
-├── README.md                   # Documentation overview and quick start guide
 ├── project_architecture.md     # System design, microservices breakdown, data flow
 ├── project_description.md      # Business goals, technical implementation details  
 ├── technical_stack.md          # Technology choices and infrastructure setup
@@ -18,6 +18,10 @@ docs/
 ├── STANDARDS-GO.md            # Go backend development patterns and best practices
 ├── STANDARDS-NODE.md          # React/Node frontend development standards
 └── AI_WORKFLOW.md             # AI-assisted development workflows and patterns
+
+noncode/                        # Non-technical business documentation
+├── project_description.md     # Plain-language project overview for business stakeholders
+└── marketing_guide.md         # Marketing strategy and go-to-market planning
 ```
 
 ### Documentation Reference
@@ -26,6 +30,54 @@ docs/
 - **Technology Stack**: `@docs/technical_stack.md`
 - **Database & Schemas**: `@docs/database.md`
 - **AI Workflows**: `@docs/AI_WORKFLOW.md`
+- **Business Context**: `@noncode/project_description.md`, `@noncode/marketing_guide.md`
+
+### Using the noncode/ Folder
+
+The `noncode/` folder contains business-focused documentation that should be referenced when:
+
+1. **Commercial Context Needed**: When developing features that impact user experience, pricing, or business value
+2. **User Persona Understanding**: To understand the target audience (freelance marketers) and their needs
+3. **Value Proposition Alignment**: To ensure technical decisions align with business goals
+4. **Feature Prioritization**: To understand which features deliver the most value to users
+5. **Marketing Integration**: When building user-facing content, onboarding flows, or pricing pages
+6. **Stakeholder Communication**: For generating reports or explanations for non-technical stakeholders
+
+Example usage scenarios:
+- Designing the user onboarding flow: Reference `@noncode/project_description.md` for user personas
+- Implementing pricing tiers: Check `@noncode/marketing_guide.md` for pricing strategy
+- Building dashboard features: Understand value proposition from `@noncode/project_description.md`
+- Creating landing pages: Use messaging from both noncode documents
+
+## Testing Guidelines
+
+### Integration Testing Approach
+
+Each component (frontend, backend, etc.) includes a `test/` folder containing focused integration tests that validate core functionality. The testing strategy emphasizes:
+
+- **Minimal Verbosity**: Tests are concise and focus on critical functionality
+- **Sanity Checks**: 2-3 reasonable tests per component that verify the system works
+- **Integration Focus**: Tests validate component interactions rather than unit-level details
+- **Fast Feedback**: Quick-running tests that provide immediate validation
+
+### Test Structure
+
+```
+component/
+└── test/                    # Integration tests for the component
+    ├── test_server_works.*  # Basic server functionality tests
+    ├── build.test.*         # Build process validation
+    └── routing.test.*       # Core routing/navigation tests
+```
+
+### Test Implementation
+
+When implementing tests:
+- Focus on critical user paths and core functionality
+- Write 2-3 sanity tests that verify the component works
+- Keep tests simple and maintainable
+- Prioritize integration over unit testing
+- Ensure tests can run independently
 
 ## Project Context & Architecture
 
